@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../styles/EditModal.css";
 import { useTheme } from "../context/ThemeContext";
+import { toast } from "react-toastify";
 
 function EditModal({ editId, onClose, onUpdate }) {
   const { theme } = useTheme();
@@ -39,6 +40,7 @@ function EditModal({ editId, onClose, onUpdate }) {
     );
 
     localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
+    toast.success("Edited  SuccessFully");
     onUpdate();
     onClose();
   };
