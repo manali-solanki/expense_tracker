@@ -11,25 +11,24 @@
   background: rgba(0, 0, 0, 0.6);
   z-index: 1000;
 }
-.confirmation-model {
+
+.confirmation-modal {
   width: 100%;
   max-width: 380px;
   padding: 24px;
   border-radius: 12px;
-  background-color: #ffffff;
-  box-shadow:
-    0 10px,
-    30px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   text-align: center;
 }
 
-.confirmation-model h2 {
+.confirmation-modal h2 {
   margin: 0 0 12px;
   color: #333;
   font-size: 22px;
 }
 
-.confirmation-model p {
+.confirmation-modal p {
   margin: 0;
   color: #555;
 }
@@ -55,7 +54,7 @@
 }
 
 .confirmation-delete {
-  background-color: #dc2626;
+  background: #dc2626;
 }
 
 .confirmation-cancle:hover {
@@ -64,4 +63,40 @@
 
 .confirmation-delete:hover {
   background: #b91c1c;
+}
+
+/* Dark Theme Confirmation Modal */
+.confirmation-overlay.dark .confirmation-modal,
+.confirmation-modal.dark {
+    background: linear-gradient(145deg, #374151, #1f2937);
+    color: #ffffff;
+    border: 1px solid #4b5563;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Dark theme heading */
+.confirmation-modal.dark h2 {
+    color: #ffffff;
+}
+
+/* Dark theme message */
+.confirmation-modal.dark p {
+    color: #d1d5db;
+}
+
+/* Cancel button */
+.confirmation-modal.dark .confirmation-cancle {
+    background-color: #6b7280;
+    color: #ffffff;
+}
+
+/* Delete button */
+.confirmation-modal.dark .confirmation-delete {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+/* Smooth transition */
+.confirmation-modal {
+    transition: background 0.3s ease, color 0.3s ease;
 }

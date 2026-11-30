@@ -1,15 +1,17 @@
-import "../styles/ExpenseItemsPage.css";
 import { useEffect, useState } from "react";
+import "../styles/ExpenseItemsPage.css";
+import { useTheme } from "../context/ThemeContext";
 
 const API_URL = "https://dummyjson.com/products";
 const ITEMS_PER_PAGE = 6;
 
-function ExpenseItemsPage() {
+export default function ExpenseItemsPage() {
+  const { theme } = useTheme();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [currentpage, setCurrentpage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const fatchProducts = async () => {
+  const fetchProducts = async () => {
     try {
       const response = await fetch(API_URL);
 
@@ -25,68 +27,71 @@ function ExpenseItemsPage() {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    fatchProducts();
+    fetchProducts();
   }, []);
 
-  const totalpages = Math.ceil(products.length / ITEMS_PER_PAGE);
-  console.log(totalpages);
+  const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+  console.log(totalPages);
 
-  const startIndex = (currentpage - 1) * ITEMS_PER_PAGE;
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   console.log(startIndex);
 
-  const visibleproducts = products.slice(
+  const visibleProducts = products.slice(
     startIndex,
     startIndex + ITEMS_PER_PAGE,
   );
+
   return (
-    <main className="expense-items">
+    <main className={`expense-items ${theme}`}>
       <header className="items-header">
         <h1>Expense Items</h1>
         <span>Browse items and their prices from the API.</span>
       </header>
 
-      {loading && <p className="items-message"> Loading items..</p>}
+      {loading && <p className="items-message">Loading items...</p>}
 
       {!loading && (
         <section className="items-grid">
-          {visibleproducts.map((product) => (
-            <article className="items-card" key={product.id}>
-              <div className="items-card-top">
-                <span>{product.category}</span>
-                <strong>${product.price}</strong>
+          {visibleProducts.map((products) => (
+            <article className="item-card" key={products.id}>
+              <div className="item-card-top">
+                <span>{products.category}</span>
+                <strong>${products.price}</strong>
               </div>
-              <h2>{product.title}</h2>
-              <p>{product.description}</p>
+              <h2>{products.title}</h2>
+              <p>{products.description}</p>
             </article>
           ))}
         </section>
       )}
 
-      {!loading && totalpages > 1 && (
-        <div className="padination">
+      {!loading && totalPages > 1 && (
+        <div className="pagination">
           <button
             type="button"
-            onClick={() => setCurrentpage((page) => page - 1)}
-            disabled={currentpage === 1}
+            onClick={() => setCurrentPage((page) => page - 1)}
+            disabled={currentPage === 1}
           >
-            previous
+            Previous
           </button>
           <span>
-            page {currentpage} of {totalpages}
+            page {currentPage} of {totalPages}
           </span>
-          <button 
-          type="button"
-          onClick={() => setCurrentpage((page) => page + 1)}
-          disabled={currentpage === totalpages}
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => page + 1)}
+            disabled={currentPage === totalPages}
           >
-            Next 
-            </button>
+            Next
+          </button>
+          
         </div>
+        
       )}
+     
     </main>
   );
 }
-
-export default ExpenseItemsPage;

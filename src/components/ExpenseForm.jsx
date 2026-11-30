@@ -1,109 +1,107 @@
 import { useState } from "react";
-import "../styles/ExpenseForm.css";
-import { v4 as uuidv4 } from "uuid";
 import { useNavigate } from "react-router-dom";
+import { v4 as uuidv4 } from "uuid";
+import "../styles/ExpenseForm.css";
 
-export default function ExpenseForm() {
-  const navigate = useNavigate();
-  const [formdata, setfordata] = useState({
+export default function ExpenseForm(){
+const navigate = useNavigate();
+const [formData, setFormData] = useState({
     amount: "",
-    description: "",
-    date: new Date().toISOString().split("T")[0],
-    category: "",
-  });
-  const [errors, SetErrors] = useState({});
-  const handlechange = (e) => {
+    description: '',
+    date: new Date().toISOString().split('T')[0],
+    category: '',
+});
+const [errors, setErrors] = useState({});
+
+const handleChange = (e) => {
     const { name, value } = e.target;
-    setfordata((prev) => ({
-      ...prev,
-      [name]: name === "amount" && value !== "" ? Number(value) : value,
+
+    setFormData(prev => ({
+        ...prev,
+        [name]: name === "amount" && value!=="" ? Number(value) : value,
     }));
-  };
-  const validate = () => {
-    const newErrors = {};
+};
+const validate=()=>{
+    const newErrors= {};
 
-    if (!formdata.amount || formdata.amount <= 0) {
-      newErrors.amount = "Enter an amount greater then 0";
+    if(!formData.amount || formData.amount <= 0) {
+        newErrors.amount = 'Enter an amount greater than 0';
     }
-    if (!formdata.description.trim()) {
-      newErrors.description = "Description is requied";
+    if(!formData.description.trim()) {
+        newErrors.description = 'Description is required';
     }
-
-    if (!formdata.date) {
-      newErrors.date = "Date is requied";
+    if(!formData.date){
+        newErrors.date = 'Date is required';
     }
-
-    if (!formdata.category) {
-      newErrors.category = "seleact a category";
+    if(!formData.category){
+        newErrors.category = 'Select a category';
     }
 
-    SetErrors(newErrors);
+    setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
-  const handlesubmit = (e) => {
+}
+const handleSubmit=(e)=>{
     e.preventDefault();
-    if (!validate()) return;
-    const expense = JSON.parse(localStorage.getItem("expense") || "[]");
+    if(!validate()) return;
 
-    const nevexpense = { ...formdata, id: uuidv4() };
-    console.log("expense addes successfully", nevexpense);
-    localStorage.setItem("expense", JSON.stringify([...expense, nevexpense]));
+    const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+    const newExpense = { ...formData, id: uuidv4()};
+    localStorage.setItem('expenses', JSON.stringify([...expenses, newExpense]));
     navigate("/");
-  };
-  return (
-    <div className="expenseform">
-      <form onSubmit={handlesubmit}>
-        <h1>Expense form</h1>
-        <input
-          type="number"
-          name="amount"
-          placeholder="enter Amount.."
-          value={formdata.amount}
-          onChange={handlechange}
-        />
-        {errors.amount && <p className="validation">{errors.amount}</p>}
+}
+    return (
+        <div className="expenseform">
+            <form onSubmit={handleSubmit}>
+                <h1>Expenses Form</h1>
 
-        <input
-          type="text"
-          name="description"
-          placeholder="enter Description.."
-          value={formdata.description}
-          onChange={handlechange}
-        />
-        {errors.description && (
-          <p className="validation">{errors.description}</p>
-        )}
+                <input 
+                    type="number"
+                    name="amount"
+                    placeholder="Enter amount.."
+                    value={formData.amount}
+                    onChange={handleChange}
+                />
+                {errors.amount && <p className="validation">
+                    {errors.amount}</p>}
+                <input 
+                    type="text"
+                    name="description"
+                    placeholder="Enter Description.."
+                    value={formData.description}
+                    onChange={handleChange}
+                />
+                {errors.description && <p className="validation">
+                    {errors.description}</p>}
 
-        <input
-          type="date"
-          name="date"
-          placeholder="Enter Date.."
-          value={formdata.date}
-          onChange={handlechange}
-        />
-        {errors.date && <p className="validation">{errors.date}</p>}
+                <input 
+                    type="date"
+                    name="date"
+                    placeholder="Enter Date.."
+                    value={formData.date}
+                    onChange={handleChange}
+                />
+                {errors.date && <p className="validation">
+                    {errors.date}</p>}
 
-        <label htmlFor="category">Category:</label>
-        <select
-          id="category"
-          name="category"
-          defaultValue=""
-          onChange={handlechange}
-        >
-          <option value="">Select Category</option>
-          <option value="food">Food</option>
-          <option value="Shopping">Shopping</option>
-          <option value="transporting">Trannsporting</option>
-          <option value="education">Eduction</option>
-          <option value="phonBill">Phone Bill</option>
-          <option value="entertainment">Entertainment</option>
-        </select>
-        {errors.category && <p className="validation">{errors.category}</p>}
+                <label htmlFor="category">Category</label>
+                <select id="category" name="category" 
+                value={formData.category}
+                onChange={handleChange}>
+                    <option value="">Select Category</option>
+                    <option value="food">Food</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="education">Education</option>
+                    <option value="phoneBill">Phone Bill</option>
+                    <option value="entertainment">Entertainment</option>
+                </select>
+                {errors.category && <p className="validation">
+                    {errors.category}</p>}
 
-        <div className="btn">
-          <button>Add Expense</button>
+                <div className="btn">
+                    <button>Add Expense</button>
+                </div>
+            </form>
         </div>
-      </form>
-    </div>
-  );
+    );
 }

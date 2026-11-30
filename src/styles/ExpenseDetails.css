@@ -1,12 +1,12 @@
-/* Page layout*/
-.expense-details{
+/* Page layout */
+.expense-details {
     max-width: 700px;
     margin: 50px auto;
     padding: 0 15px;
-    font-family: "sego UI",Tahoma,Geneva,Verdana,sans-serif;
+    font-family: "Segoe UI", Tahoma, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Title*/
+/* Title */
 .expense-details h1{
     text-align: center;
     margin-bottom: 25px;
@@ -17,15 +17,15 @@
 
 /* Card */
 .details-card{
-    background: linear-gradient(145deg,#ffffff,#f4f6fb);
+    background: linear-gradient(145deg, #ffffff, #f4f6fb);
     padding: 30px;
     border-radius: 14px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
     border-left: 6px solid #5A7ACD;
 }
 
-/* Detail rows*/
-.details-card p{
+/* Detail rows */
+.details-card p {
     display: flex;
     justify-content: space-between;
     font-size: 16px;
@@ -39,23 +39,23 @@
     border-bottom: none;
 }
 
-/*Label*/
-.details-card strong{
-    color: #5a7acd;
+/* Label */
+.details-card strong {
+    color: #5A7ACD;
     font-weight: 600;
 }
 
-/*Value highlight*/
-.details-card span{
-    color: #282a2a;
+/* Value highlight */
+.details-card span {
+    color: #2B2A2A;
     font-weight: 500;
 }
 
-/*Back button*/
+/* Back button */
 .btn-back{
     display: block;
     margin: 30px auto 0;
-    background: linear-gradient(135deg,#5a7acd,#7b9bff);
+    background: linear-gradient(135deg, #5A7ACD, #7B9BFF);
     color: #ffffff;
     border: none;
     padding: 12px 24px;
@@ -66,7 +66,71 @@
     transition: all 0.3s ease;
 }
 
-.btn-back:hover{
+.btn-back:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgb(90 ,122,205,0.4);
+    box-shadow: 0 6px 15px rgba(90, 122, 205, 0.4);
+}
+
+/* Full page light theme */
+.expense-details:not(.dark) {
+    background-color: #f4f6f8;
+    color: #2b2a2a;
+    min-height: calc(100vh - 50px);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px 15px;
+    box-sizing: border-box;
+}
+
+/* Full page dark theme */
+.expense-details.dark {
+    background-color: #1f2937 !important;
+    color: #ffffff;
+    min-height: calc(100vh - 50px);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px 15px;
+    box-sizing: border-box;
+}
+
+/* Expense Details heading */
+.expense-details h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.expense-details.dark h1 {
+    color: #ffffff !important;
+}
+
+/* Center details card */
+.details-card {
+    max-width: 700px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Dark card */
+.expense-details.dark .details-card {
+    background: linear-gradient(145deg, #374151, #1f2937);
+    color: #ffffff;
+    border-left: 6px solid #7b9bff;
+}
+
+/* Dark rows */
+.expense-details.dark .details-card p {
+    color: #f3f4f6;
+    border-bottom-color: #4b5563;
+}
+
+/* Dark labels */
+.expense-details.dark .details-card strong {
+    color: #93c5fd;
+}
+
+/* Dark values */
+.expense-details.dark .details-card span {
+    color: #ffffff;
 }

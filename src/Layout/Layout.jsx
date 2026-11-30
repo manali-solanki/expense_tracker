@@ -1,7 +1,7 @@
 import Navbar from "../components/Navbar";
 import { Outlet } from "react-router-dom";
 
-export default function Layout() {
+function Layout() {
   return (
     <>
       <Navbar />
@@ -9,3 +9,5 @@ export default function Layout() {
     </>
   );
 }
+
+export default Layout;
