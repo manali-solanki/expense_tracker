@@ -58,7 +58,7 @@
 .items-header span {
     display: block;
     margin-top: 8px;
-    color: #6b7280;
+    color: #ffffff;
 }
  
 .add-item-button {
@@ -68,7 +68,7 @@
     justify-content: center;
     gap: 9px;
     min-height: 46px;
-    padding: 0 18px;
+    padding: 0 14px;
     border: 0;
     border-radius: 10px;
     background: #5a7acd;
@@ -461,4 +461,14 @@
 .item-card,
 .pagination button {
   transition: background-color 0.3s, color 0.3s;
+}
+
+.item-form .item-form-error{
+    margin-top: -6px;
+    color: #d80000;
+    font-size: 12px;
+}
+
+.item-form [aria-invalid="true"]{
+    border-color: #d80000;
 }
